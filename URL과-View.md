@@ -104,6 +104,3 @@ def _path(route, view, kwargs=None, name=None, Pattern=None):
 ```
 view 객체가 list 또는 tuple이면 URLResolver를 return 아니고 호출 가능한 객체면 URLPattern을 return한다.
 &nbsp;
-# 출처
-
-[점프 투 장고](https://wikidocs.net/78004)
