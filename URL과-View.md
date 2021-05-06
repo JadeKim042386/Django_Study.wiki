@@ -73,7 +73,37 @@ urlpatterns = [
 
 ### URL 매핑 확인 과정
 ![url_mapping](https://wikidocs.net/images/page/70649/2-01_10.png)  
-
+&nbsp;
+&nbsp;
+## django/urls 코드
+&nbsp;
+[path](https://github.com/JadeKim042386/django/blob/7582d913e7db7f32e4cdcfafc177aa77cbbf4332/django/urls/conf.py#L76)
+&nbsp;
+```
+path = partial(_path, Pattern=RoutePattern)
+```
+functools.partial을 사용하여 Pattern parameter를 지정해준 것을 볼 수 있다.
+```
+def _path(route, view, kwargs=None, name=None, Pattern=None):
+    if isinstance(view, (list, tuple)):
+        # For include(...) processing.
+        pattern = Pattern(route, is_endpoint=False)
+        urlconf_module, app_name, namespace = view
+        return URLResolver(
+            pattern,
+            urlconf_module,
+            kwargs,
+            app_name=app_name,
+            namespace=namespace,
+        )
+    elif callable(view):
+        pattern = Pattern(route, name=name, is_endpoint=True)
+        return URLPattern(pattern, view, kwargs, name)
+    else:
+        raise TypeError('view must be a callable or a list/tuple in the case of include().')
+```
+view 객체가 list 또는 tuple이면 URLResolver를 return 아니고 호출 가능한 객체면 URLPattern을 return한다.
+&nbsp;
 # 출처
 
 [점프 투 장고](https://wikidocs.net/78004)
