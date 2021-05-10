@@ -1,5 +1,5 @@
 &nbsp;
-# what is URL hard coding?
+# What is URL hard coding?
 &nbsp;
 ```
 <li><a href="/pybo/{{ question.id }}/">{{ question.subject }}</a></li>
