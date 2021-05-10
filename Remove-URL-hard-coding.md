@@ -59,3 +59,21 @@ urlpatterns = [
     path('<int:question_id>/', views.detail, name='detail'),
 ]
 ```
+&nbsp;
+2. app_name 추가 (pybo/question_list.html)
+&nbsp;
+```
+(... 생략 ...)
+    {% for question in question_list %}
+<!-- ------------------------------- [edit] -------------------------------- -->
+        <li><a href="{% url 'pybo:detail' question.id %}">{{ question.subject }}</a></li>
+<!-- ----------------------------------------------------------------------- -->        
+    {% endfor %}
+(... 생략 ...)
+```
+detail에 pybo라는 네임스페이스를 붙여주었다.
+&nbsp;
+* URL 별칭은 댜음과 같이 view에도 사용된다.
+```
+redirect('pybo:detail', question_id=question.id)
+```
