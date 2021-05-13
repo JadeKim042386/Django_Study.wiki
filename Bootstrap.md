@@ -97,8 +97,10 @@ static 파일을 사용하기위해서 "{% load static %}"를 추가하였다. �
 </div>
 <!-- ----------------------------------------------------------------------- -->
 ```
-질문과 답변 각각은 하나의 뭉치, 하나의 객체라고 할 수 있으므로 부트스트랩의 card 컴포넌트를 사용했고, content의 style을 "white-space: pre-line"으로 적용하여 자동 줄바꿈이 되게 하였다.
+질문과 답변 각각은 하나의 뭉치, 하나의 객체라고 할 수 있으므로 부트스트랩의 card 컴포넌트를 사용했고, content의 style을 "white-space: pre-line"으로 적용하여 자동 줄바꿈이 되게 하였다.  
+
 &nbsp;
-[부트스트랩 공식 문서](getbootstrap.com/docs/4.5/components/card)
+[부트스트랩 공식 문서](getbootstrap.com/docs/4.5/components/card)  
 &nbsp;
+
 ![check](https://wikidocs.net/images/page/70838/2-08_3.png)
